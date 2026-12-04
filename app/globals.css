@@ -1,26 +1,233 @@
 @import "tailwindcss";
 
+/* ───────────────────────── Design tokens ─────────────────────────
+   A strict, quiet palette — the mascots bring the colour.
+   ink      text, buttons, dark surround
+   paper    page sheets
+   card     raised surfaces
+   mute     secondary text
+   accent   ONE highlight colour (links, marks, tags, progress)          */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #1b1b1a;
+  --ink-2: #2b2b29;
+  --canvas: #151613;
+  --paper: #f8f7f3;
+  --card: #ffffff;
+  --stone: #efede7;
+  --stone-2: #e4e1d9;
+  --mute: #76746e;
+  --line: rgba(27, 27, 26, 0.1);
+  --accent: #5b4cf0;
+  --accent-2: #4636d8;
+  --accent-soft: #e7e4ff;
+
+  /* Flat design: no shadows anywhere (kept as tokens so old classes resolve to nothing) */
+  --shadow-soft: none;
+  --shadow-float: none;
+  /* Apple-like easing: long, gentle deceleration */
+  --ease-out-expo: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-canvas: var(--canvas);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-stone: var(--stone);
+  --color-stone-2: var(--stone-2);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-soft: var(--accent-soft);
+
+  /* Aliases so older components (games, case studies) follow the new palette */
+  --color-navy: var(--ink);
+  --color-navy-2: var(--ink-2);
+  --color-slate: var(--mute);
+  --color-coral: var(--accent);
+  --color-coral-2: var(--accent-2);
+  --color-sun: var(--accent-soft);
+  --color-sea: var(--accent);
+  --color-sand: var(--stone);
+  --color-sand-2: var(--stone-2);
+  --color-sky: var(--stone);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-float: var(--shadow-float);
+  --ease-expo: var(--ease-out-expo);
+  --ease-back: var(--ease-back);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ───────────────────────── Base ───────────────────────── */
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+@layer base {
+  /* in the base layer so per-heading utilities (font-medium, tracking) can override it */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 400; /* never thin — comfortable to read */
+    letter-spacing: -0.025em;
+  }
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+html { scrollbar-color: var(--ink) transparent; scrollbar-width: thin; }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+@media (pointer: fine) {
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+  /* text fields keep the normal text caret */
+  html.has-cursor input, html.has-cursor textarea { cursor: text !important; }
+}
+
+.split-line {
+  overflow: clip;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* Full-bleed page section. Sections flow edge to edge, separated by a hairline. */
+.sheet {
+  position: relative;
+  background: var(--paper);
+  overflow: clip;
+}
+/* Hide the native scrollbar everywhere on fine pointers — the custom one replaces it */
+@media (pointer: fine) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+}
+
+/* Small bordered label, like a file tab */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Highlighted phrase */
+.mark {
+  background: linear-gradient(transparent 8%, var(--accent-soft) 8%, var(--accent-soft) 92%, transparent 92%);
+  padding: 0 0.15em;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Mascots: no box, no background, no shadow */
+.mascot {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Buttons — 8px radius, flat. Hover is a calm colour change, nothing more. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 8px;
+  padding: 0.8rem 1.15rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1;
+  transition: background-color 0.5s var(--ease-apple), color 0.5s var(--ease-apple), border-color 0.5s var(--ease-apple);
+}
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: var(--accent); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-light { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.btn-light:hover { background: var(--accent-soft); }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(0.5deg); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-bob { animation: float 5s ease-in-out infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s steps(1) infinite; }
+
+/* legacy helpers still used by a few pages */
+@keyframes wave-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.wave-layer { animation: wave-x linear infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spin-slow 22s linear infinite; }
+.bg-dots { background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 22px 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* SplitText masks: room for descenders (g, y, p) so they're never clipped */
+.sw-mask, .sc-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+/* Apple-style section reveal helper (used with data-reveal) */
+[data-reveal] { will-change: transform, opacity; }
+
+/* The word "localhost" — shared by the preloader and the hero so the hand-off matches exactly */
+.hero-word-style {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+/* Pause looping animations in sections that are off screen (toggled by SmoothScroll) */
+[data-offscreen],
+[data-offscreen] * {
+  animation-play-state: paused !important;
 }
