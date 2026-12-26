@@ -19,6 +19,11 @@ export const metadata = {
   creator: me.name,
   openGraph: { type: "website", siteName: me.name, title, description, url: "/", locale: "en_IN" },
   twitter: { card: "summary_large_image", creator: "@eklak__alam" },
+  // Paste the codes from Google Search Console and Bing Webmaster Tools into these two settings
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    ...(process.env.BING_SITE_VERIFICATION && { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }),
+  },
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 
