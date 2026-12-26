@@ -13,6 +13,8 @@ export const metadata = {
   metadataBase: new URL(site),
   title: { default: title, template: `%s · ${me.name}` },
   description,
+  applicationName: me.name,
+  category: "technology",
   authors: [{ name: me.name, url: site }],
   creator: me.name,
   openGraph: { type: "website", siteName: me.name, title, description, url: "/", locale: "en_IN" },
