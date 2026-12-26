@@ -1,4 +1,4 @@
-import { description, education, experience, faq, me, projects, services, stack } from "@/lib/content";
+import { about, description, education, experience, faq, me, projects, services, stack } from "@/lib/content";
 import { site } from "@/lib/seo";
 
 // A plain text version of the site for AI assistants. It follows lib/content.js, so it is never out of date.
@@ -7,12 +7,19 @@ export function GET() {
 
 > ${description}
 
+- Also written as: ${me.aka.join(", ")}
 - Role: ${me.role}
 - Based in: ${me.city}, India
 - Email: ${me.email}
 - GitHub: ${me.github}
 - LinkedIn: ${me.linkedin}
 - X: ${me.x}
+
+## About
+
+${about.map((a) => a.body).join("\n\n")}
+
+More: ${site}/about
 
 ## Projects
 
