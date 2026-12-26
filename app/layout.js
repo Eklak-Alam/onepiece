@@ -1,7 +1,7 @@
 import { Geist } from "next/font/google";
 import "./globals.css";
 import { description, me } from "@/lib/content";
-import { site } from "@/lib/seo";
+import { card, site } from "@/lib/seo";
 import { settingsScript } from "@/lib/settings-script";
 import Dialogs from "@/components/Dialogs";
 
@@ -17,8 +17,8 @@ export const metadata = {
   category: "technology",
   authors: [{ name: me.name, url: site }],
   creator: me.name,
-  openGraph: { type: "website", siteName: me.name, title, description, url: "/", locale: "en_IN" },
-  twitter: { card: "summary_large_image", creator: "@eklak__alam" },
+  openGraph: card({ title, description, path: "/" }),
+  twitter: { card: "summary_large_image", site: "@eklak__alam", creator: "@eklak__alam" },
   // Paste the codes from Google Search Console and Bing Webmaster Tools into these two settings
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
