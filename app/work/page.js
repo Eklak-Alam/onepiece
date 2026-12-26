@@ -2,12 +2,16 @@ import CloseLink from "@/components/CloseLink";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import WorkGrid from "@/components/WorkGrid";
-import { workData } from "@/lib/seo";
+import { card, workData } from "@/lib/seo";
+
+const title = "Work by Eklak Alam";
+const description = "Websites and products built by Eklak Alam, including Gaprio, Greggantic, Saran Ventures, Diffusion Solar and Shanaya Training.";
 
 export const metadata = {
-  title: "Work",
-  description: "Websites and products built by Eklak Alam, including Gaprio, Greggantic, Saran Ventures, Diffusion Solar and Shanaya Training.",
+  title: { absolute: title },
+  description,
   alternates: { canonical: "/work" },
+  openGraph: card({ title, description, path: "/work" }),
 };
 
 export default function Work() {
