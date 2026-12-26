@@ -1,51 +1,35 @@
-import { Roboto_Slab, Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
-import { profile } from "@/lib/content";
-import SmoothScroll from "@/components/providers/SmoothScroll";
-import Preloader from "@/components/ui/Preloader";
-import Cursor from "@/components/ui/Cursor";
-import Dock from "@/components/ui/Dock";
-import Scrollbar from "@/components/ui/Scrollbar";
-import Footer from "@/components/ui/Footer";
-import UISounds from "@/components/providers/UISounds";
+import { description, me } from "@/lib/content";
+import { site } from "@/lib/seo";
+import { settingsScript } from "@/lib/settings-script";
+import Dialogs from "@/components/Dialogs";
 
-// Light, upright slab serif for headlines (classic, never italic)
-const display = Roboto_Slab({
-  variable: "--font-display",
-  subsets: ["latin"],
-  // variable font (100–900) so weights can animate
-  display: "swap",
-});
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
 
-// Clean grotesk for reading, mono for small labels
-const body = Geist({ variable: "--font-body", subsets: ["latin"], display: "swap" });
-const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"], display: "swap" });
+const title = `${me.name}, ${me.role} in ${me.city}`;
 
 export const metadata = {
-  title: {
-    default: `${profile.firstName} ${profile.lastName} — ${profile.role}`,
-    template: `%s · ${profile.firstName} ${profile.lastName}`,
-  },
-  description: profile.intro,
+  metadataBase: new URL(site),
+  title: { default: title, template: `%s · ${me.name}` },
+  description,
+  authors: [{ name: me.name, url: site }],
+  creator: me.name,
+  openGraph: { type: "website", siteName: me.name, title, description, url: "/", locale: "en_IN" },
+  twitter: { card: "summary_large_image", creator: "@eklak__alam" },
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 
-export const viewport = {
-  themeColor: "#f8f7f3",
-};
+export const viewport = { themeColor: "#fafafa" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={geist.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: settingsScript }} />
+      </head>
       <body>
-        <SmoothScroll>
-          <Preloader />
-          <Cursor />
-          <UISounds />
-          <Dock />
-          <Scrollbar />
-          {children}
-          <Footer />
-        </SmoothScroll>
+        <Dialogs>{children}</Dialogs>
       </body>
     </html>
   );
