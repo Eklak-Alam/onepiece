@@ -295,6 +295,8 @@ button:disabled { cursor: default; }
 .story > .col { margin-top: 48px; }
 .name.big { font-size: 22px; }
 .name.big span { font-size: 17px; margin-top: 4px; }
+.about > .col { margin-top: 64px; }
+.about .name { margin-top: 20px; }
 .parts { display: grid; gap: 24px; margin-top: 40px; }
 .parts p { margin-top: 4px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
