@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { Calendar, Mail } from "lucide-react";
-import { education, experience, introStack, me, services, stack } from "@/lib/content";
+import { description, education, experience, introStack, me, services, stack } from "@/lib/content";
 import Avatar from "@/components/Avatar";
 import Controls from "@/components/Controls";
 import { DialogButton } from "@/components/Dialogs";
@@ -11,7 +11,7 @@ import { GithubMark, LinkedinMark, Logo, XMark } from "@/components/Logo";
 import LogoFan from "@/components/LogoFan";
 import HoverList from "@/components/HoverList";
 import JsonLd from "@/components/JsonLd";
-import { homeData } from "@/lib/seo";
+import { card, homeData } from "@/lib/seo";
 import SelectedWork from "@/components/SelectedWork";
 
 const Tip = ({ children }) => <span className="tip" aria-hidden="true">{children}</span>;
@@ -22,7 +22,10 @@ const social = [
   ["X", me.x, <XMark key="x" />],
 ];
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = {
+  alternates: { canonical: "/" },
+  openGraph: card({ title: `${me.name}, ${me.role} in ${me.city}`, description, path: "/", type: "profile", firstName: me.first, lastName: me.last, username: "Eklak-Alam" }),
+};
 
 export default function Home() {
   return (
