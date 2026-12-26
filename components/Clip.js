@@ -51,7 +51,7 @@ export default function Clip({ slug, title, auto = false, priority = false, size
 
   return (
     <div className={`win clip${auto ? " auto" : ""}`} ref={box}>
-      <Image src={`/shots/${slug}.webp`} alt={`${title} website`} fill sizes={sizes || "(max-width: 640px) 80vw, 430px"} priority={priority} draggable={false} />
+      <Image src={`/shots/${slug}.webp`} alt={`${title} website, built by Eklak Alam`} fill sizes={sizes || "(max-width: 640px) 80vw, 430px"} priority={priority} draggable={false} />
       <video ref={video} src={`/shots/${slug}.mp4`} data-on={on} onPlaying={() => setOn(true)} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
     </div>
   );
