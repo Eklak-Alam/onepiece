@@ -1,8 +1,0 @@
-Sound effects used on this site (all CC0 / public domain):
-
-- "UI SFX Set" (51 UI sound effects) by Kenney Vleugels — www.kenney.nl
-  https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks
-- "The Essential Retro Video Game Sound Effects Collection [512 sounds]" by Juhani Junkala (SubspaceAudio)
-  https://opengameart.org/content/512-sound-effects-8-bit-style
-
-Files were converted to mono 22 kHz WAV and renamed by purpose.
