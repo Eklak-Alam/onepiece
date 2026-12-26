@@ -9,7 +9,7 @@ import Cover from "@/components/Cover";
 import { DialogButton } from "@/components/Dialogs";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
-import { projectData } from "@/lib/seo";
+import { card, projectData } from "@/lib/seo";
 import WorkCard from "@/components/WorkCard";
 
 export function generateStaticParams() {
@@ -26,8 +26,11 @@ export async function generateMetadata({ params }) {
     title: p.title,
     description,
     alternates: { canonical: path },
-    ...(p.clip && {
-      openGraph: { type: "article", title: p.title, description, url: path, images: [{ url: `/shots/${slug}.webp`, width: 1200, height: 800, alt: `${p.title} website` }] },
+    openGraph: card({
+      title: `${p.title} by ${me.name}`,
+      description,
+      path,
+      image: p.clip && { url: `/shots/${slug}.webp`, width: 1200, height: 800, alt: `${p.title} website, built by ${me.name}` },
     }),
   };
 }
