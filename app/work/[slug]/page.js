@@ -56,7 +56,7 @@ async function Story({ params }) {
         {!p.clip && <p className="small-text">Drawing of the interface, with sample data.</p>}
       </div>
       <div className="col">
-        <h1 className="name big">{p.title}<span>{p.line}</span></h1>
+        <h1 className="name big">{p.title} <span>{p.line}</span></h1>
         <div className="parts">
           {p.story.map((s) => <section key={s.title}><h2 className="strong">{s.title}</h2><p>{s.body}</p></section>)}
         </div>

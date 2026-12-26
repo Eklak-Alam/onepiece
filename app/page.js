@@ -33,7 +33,7 @@ export default function Home() {
           <Avatar />
           <Controls />
         </div>
-        <h1 className="name">{me.name}<span>{me.role}</span></h1>
+        <h1 className="name">{me.name} <span>{me.role}</span></h1>
 
         <div className="row actions">
           <DialogButton name="work" className="pill">Work with me</DialogButton>
