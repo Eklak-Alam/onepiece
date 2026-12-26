@@ -63,6 +63,7 @@ async function Story({ params }) {
         <div className="parts">
           {p.story.map((s) => <section key={s.title}><h2 className="strong">{s.title}</h2><p>{s.body}</p></section>)}
         </div>
+        <p className="byline">Built by <Link className="link" href="/about">{me.name}</Link></p>
         <ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
         {(p.live || p.github) && (
           <div className="row links">

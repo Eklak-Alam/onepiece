@@ -299,6 +299,7 @@ button:disabled { cursor: default; }
 .about .name { margin-top: 20px; }
 .parts { display: grid; gap: 24px; margin-top: 40px; }
 .parts p { margin-top: 4px; }
+.byline { margin-top: 24px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
 .tags li { padding: 3px 11px; border-radius: 99px; background: var(--tile); font-size: 13px; }
 .links { gap: 8px; margin-top: 24px; }
