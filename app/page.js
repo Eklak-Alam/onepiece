@@ -59,7 +59,7 @@ export default function Home() {
             Right now I&apos;m building <span className="inline-logo"><Logo mark="Ga" color="#e8650a" /> Gaprio</span>, an AI that keeps teams in the loop, and working on GogalEdu&apos;s learning platform.{" "}
             <Link className="link" href="/work">See the work.</Link>
           </p>
-          <p>Currently open to new work. <DialogButton name="work" className="link">Let&apos;s talk.</DialogButton></p>
+          <p>Currently open to new work. <DialogButton name="work" className="link">Let&apos;s talk</DialogButton> or <Link className="link" href="/about">read about me.</Link></p>
         </div>
       </header>
 
